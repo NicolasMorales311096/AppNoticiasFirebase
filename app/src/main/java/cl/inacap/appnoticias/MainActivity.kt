@@ -7,11 +7,12 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseAuth
+import cl.inacap.appnoticias.ui.theme.AppNoticiasFirebaseTheme
+import cl.inacap.appnoticias.Noticia
 
+@OptIn(ExperimentalMaterial3Api::class)
 class MainActivity : ComponentActivity() {
 
     private val auth = FirebaseAuth.getInstance()
@@ -19,34 +20,49 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setContent {
-            MainScreen(
-                email = auth.currentUser?.email ?: "Usuario",
-                onLogout = {
-                    auth.signOut()
-                    startActivity(Intent(this, LoginActivity::class.java))
-                    finish()
-                }
-            )
+        if (auth.currentUser == null) {
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
+            return
         }
-    }
-}
 
-@Composable
-fun MainScreen(email: String, onLogout: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
+        setContent {
+            AppNoticiasFirebaseTheme {
 
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+                Scaffold(
+                    topBar = {
+                        CenterAlignedTopAppBar(
+                            title = { Text("Noticias") },
+                            actions = {
+                                TextButton(
+                                    onClick = {
+                                        auth.signOut()
+                                        startActivity(Intent(this@MainActivity, LoginActivity::class.java))
+                                        finish()
+                                    }
+                                ) {
+                                    Text("Cerrar sesión")
+                                }
+                            }
+                        )
+                    }
+                ) { padding ->
 
-            Text("Bienvenido, $email", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(20.dp))
+                    Column(modifier = Modifier.padding(padding)) {
 
-            Button(onClick = onLogout) {
-                Text("Cerrar Sesión")
+                        HomeScreen(
+                            onNoticiaClick = { noticia: Noticia ->
+                                val intent = Intent(this@MainActivity, DetalleNoticiaActivity::class.java)
+                                intent.putExtra("idNoticia", noticia.id)
+                                startActivity(intent)
+                            },
+                            onAgregarClick = {
+                                val intent = Intent(this@MainActivity, AgregarNoticiaActivity::class.java)
+                                startActivity(intent)
+                            }
+                        )
+                    }
+                }
             }
         }
     }

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "959306396800",
+    "project_id": "noticiasfirebase-8e95c",
+    "storage_bucket": "noticiasfirebase-8e95c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:959306396800:android:f143057d97c3ced24ba265",
+        "android_client_info": {
+          "package_name": "cl.inacap.noticiasfirebase"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "959306396800-3sitq5sm0sk9mktr5q0ibslq8eskkmf3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "cl.inacap.noticiasfirebase",
+            "certificate_hash": "3b2291fa5b57c7229cc6f86eae2a416109cc3eef"
+          }
+        },
+        {
+          "client_id": "959306396800-qiq66k0vh360l3j12h14ae1v9i74vcpq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2BM5nS79zhQk-ZwzRyhblQQC2IL_QHk8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "959306396800-qiq66k0vh360l3j12h14ae1v9i74vcpq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

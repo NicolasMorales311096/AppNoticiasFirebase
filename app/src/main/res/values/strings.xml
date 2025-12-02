@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">AppNoticiasFirebase</string>
+
+    <!-- Client ID WEB de Google (para Firebase Auth) -->
+    <string name="default_web_client_id">
+        959306396800-qiq66k0vh360l3j12h14ae1v9i74vcpq.apps.googleusercontent.com
+    </string>
+</resources>

@@ -1,0 +1,13 @@
+[versions]
+firebase-bom = "33.5.1"  # versión estable del BoM de Firebase
+
+[libraries]
+# BoM de Firebase (controla las versiones de todos los módulos de Firebase)
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebase-bom" }
+
+# Firestore con KTX (Kotlin friendly)
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore-ktx" }
+
+# Firebase Auth con KTX
+firebase-auth = { group = "com.google.firebase", name = "firebase-auth-ktx" }
+
